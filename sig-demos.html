@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Onyx signature demos</title>
+<style>
+:root{--ink:#0e0f14;--paper:#eef0f6;--blue:#2b36ff}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.4 "Inter Tight",system-ui,sans-serif;background:var(--paper);color:var(--ink);padding:28px clamp(16px,4vw,56px) 60px}
+h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;font-weight:650}
+.lede{max-width:56ch;margin:10px 0 28px;color:#555}
+.demo{background:#fff;border-radius:22px;padding:22px;margin-bottom:26px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -24px rgba(14,15,20,.25)}
+.demo h2{font-size:22px;letter-spacing:-.02em}.demo p{color:#555;margin:4px 0 16px;max-width:60ch}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+/* A: layered site */
+.stage{height:min(62vh,520px);perspective:1400px;display:grid;place-items:center;user-select:none;touch-action:pan-y;cursor:grab;border-radius:16px;background:var(--paper);overflow:hidden}
+.stage.on{cursor:grabbing}
+.site{position:relative;width:min(88%,720px);aspect-ratio:16/10;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.stage.on .site{transform:rotateX(52deg) rotateZ(-28deg) scale(.82)}
+.L{position:absolute;inset:0;border-radius:12px;transition:transform .9s cubic-bezier(.2,.8,.2,1),box-shadow .9s}
+.stage.on .L{box-shadow:0 30px 60px -30px rgba(14,15,20,.35)}
+.L i{position:absolute;left:-2px;top:-34px;font:600 13px/1 system-ui;font-style:normal;white-space:nowrap;opacity:0;transition:opacity .4s;color:var(--ink)}
+.L i:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:7px}
+.stage.on .L i{opacity:1;transition-delay:.35s}
+.c{background:#f3ece1}.c:after{content:"";position:absolute;right:0;top:0;bottom:0;width:50%;background:#2a1d15;border-radius:0 12px 12px 0}
+.g{background:repeating-linear-gradient(90deg,rgba(43,54,255,.35) 0 1px,transparent 1px 8.33%) 5% 0/90% 100% no-repeat}
+.p{background:url(pub/img/ember-coffee.webp) center/cover;inset:12% 5% 12% 52%;border-radius:10px}
+.t b{position:absolute;left:6%;top:36%;font-size:clamp(22px,4.4vw,48px);letter-spacing:-.04em;color:#2a1d15}
+.t small{position:absolute;left:6%;top:53%;font-size:clamp(11px,1.3vw,15px);color:#6b5a4c}
+.b span{position:absolute;left:6%;top:64%;padding:.7em 1.3em;border-radius:99px;background:#2a1d15;color:#f3ece1;font-size:clamp(10px,1.2vw,14px);font-weight:600}
+.stage.on .c{transform:translateZ(-160px)}.stage.on .g{transform:translateZ(-80px)}.stage.on .p{transform:translateZ(0)}.stage.on .t{transform:translateZ(80px)}.stage.on .b{transform:translateZ(160px)}
+.hint{text-align:center;margin-top:12px;font-weight:600}
+/* B: pull */
+.pull{position:relative;height:min(62vh,520px);border-radius:16px;overflow:hidden;background:#ddd;user-select:none;touch-action:none}
+.bad,.good{position:absolute;inset:0}
+.bad{background:#ffff66;font-family:"Comic Sans MS",cursive;color:#c00;padding:14px}
+.bad h3{font-size:clamp(20px,3vw,34px);text-align:center;background:linear-gradient(#0f0,#0a0);color:#fff;border:4px ridge #f0f}
+.bad p{color:#00f;text-decoration:underline;margin:10px 0}
+.bad .blink{font-size:clamp(14px,2vw,22px);animation:bl 1s steps(1) infinite}@keyframes bl{50%{opacity:0}}
+.bad img{width:38%;border:6px outset #999;float:right;margin:10px}
+.good{background:#f3ece1;clip-path:inset(0 0 0 calc(var(--k)*100%))}
+.good:after{content:"";position:absolute;right:0;top:0;bottom:0;width:48%;background:url(pub/img/ember-coffee.webp) center/cover}
+.good b{position:absolute;left:6%;top:38%;font-size:clamp(26px,5vw,56px);letter-spacing:-.04em;color:#2a1d15}
+.good small{position:absolute;left:6%;top:56%;color:#6b5a4c}
+.good span{position:absolute;left:6%;top:66%;padding:.7em 1.3em;border-radius:99px;background:#2a1d15;color:#f3ece1;font-weight:600;font-size:14px}
+.handle{position:absolute;top:0;bottom:0;left:calc((1 - var(--k))*100%);width:0;cursor:ew-resize}
+.handle:before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.handle:after{content:"Pull";position:absolute;top:50%;left:0;transform:translate(-50%,-50%);background:var(--ink);color:#fff;font:600 14px system-ui;padding:12px 16px;border-radius:99px}
+.good{clip-path:inset(0 0 0 calc((1 - var(--k))*100%))}
+</style></head><body>
+<h1>Two signature ideas</h1>
+<p class="lede">Try both. Each is a rough preview of the feel, not the final design. In the real site the first one happens inside the 3D world.</p>
+
+<section class="demo"><h2>A. Hold to see how it's built</h2><p>Press and hold anywhere on the site. It pulls apart into the layers it is made of, each one labelled. Let go and it snaps back together.</p>
+<div class="stage" id="a"><div class="site">
+<div class="L c"><i>Colour · three tones, picked by hand</i></div>
+<div class="L g"><i>Grid · 12 columns</i></div>
+<div class="L p"><i>Photography · graded to match</i></div>
+<div class="L t"><i>Type · set by hand</i><b>Ember &amp; Oat</b><small>Coffee, toast and slow mornings.</small></div>
+<div class="L b"><i>Buttons · tested on a phone</i><span>Book a table</span></div>
+</div></div><p class="hint">Press and hold on the box</p></section>
+
+<section class="demo"><h2>B. Bad to good with one pull</h2><p>Grab the handle and drag left. The old, messy website turns into the new one as you pull.</p>
+<div class="pull" id="b" style="--k:0">
+<div class="bad"><h3>★ WELCOME TO EMBER CAFE ★</h3><img src="pub/img/ember-coffee.webp" alt=""><p class="blink">!!! BEST COFFEE IN TOWN !!!</p><p>Click here for menu</p><p>Click here for timings</p><p>Visitor no. 004213</p></div>
+<div class="good"><b>Ember &amp; Oat</b><small>Coffee, toast and slow mornings.</small><span>Book a table</span></div>
+<div class="handle"></div></div></section>
+
+<script>
+const a=document.getElementById('a');let t;
+a.addEventListener('pointerdown',()=>{t=setTimeout(()=>a.classList.add('on'),180)});
+['pointerup','pointerleave','pointercancel'].forEach(e=>a.addEventListener(e,()=>{clearTimeout(t);a.classList.remove('on')}));
+a.addEventListener('contextmenu',e=>e.preventDefault());
+const b=document.getElementById('b');let drag=false;
+const set=x=>{const r=b.getBoundingClientRect();b.style.setProperty('--k',Math.min(1,Math.max(0,1-(x-r.left)/r.width)).toFixed(3))};
+b.addEventListener('pointerdown',e=>{drag=true;b.setPointerCapture(e.pointerId);set(e.clientX)});
+b.addEventListener('pointermove',e=>drag&&set(e.clientX));b.addEventListener('pointerup',()=>drag=false);
+</script></body></html>

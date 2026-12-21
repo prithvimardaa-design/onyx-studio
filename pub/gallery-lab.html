@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="favicon.svg" type="image/svg+xml"><title>Onyx · dark gallery options</title>
+<style>
+@font-face{font-family:"Geist";src:url(fonts/geist.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(fonts/GeistMono-Regular.woff2) format("woff2")}
+html,body{margin:0;background:#030304;color:#fff;font-family:"Geist",system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.bar{position:fixed;top:18px;left:50%;translate:-50% 0;z-index:2;display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px)}
+.bar button{font:500 14px "Geist",system-ui;color:#fff;background:none;border:0;padding:12px 18px;border-radius:99px;cursor:pointer}
+.bar button[aria-pressed=true]{background:#fff;color:#030304}
+.hint{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:2;font:12px "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75);text-align:center;width:min(90vw,640px)}
+.space{height:700vh}
+</style></head><body>
+<canvas id="c" aria-label="Dark gallery preview"></canvas>
+<div class="bar" role="group" aria-label="Layout"><button data-l="rooms">A · One per room</button><button data-l="line">B · Floating line</button><button data-l="plinths">C · Plinths</button></div>
+<p class="hint">Scroll to move · Point the torch · Click a project to bring it under the light · Esc to put it back</p>
+<div class="space"></div>
+<script type="module" src="js/lab.js"></script>
+</body></html>

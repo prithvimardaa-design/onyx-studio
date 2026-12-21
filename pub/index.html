@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css"><script>try{if(sessionStorage.getItem("onyx:dive")==="1")document.documentElement.classList.add("dived")}catch(e){}</script><title>Onyx® · Independent web design studio</title><meta name="description" content="Onyx is an independent web design studio in India building premium, interactive websites for cafés, salons, streetwear and lifestyle brands."></head>
+<body class="home world">
+<div id="loader" aria-hidden="true"><div class="word"><span class="slot"><i>O</i></span><span class="slot"><i>N</i></span><span class="slot"><i>Y</i></span><span class="slot"><i>X</i></span><span class="reg">®</span></div><div class="count">000</div></div>
+<div id="gate"><div><div class="logo" style="font-size:64px">ONYX®</div><p>Independent web design studio. Best with sound on.</p><div class="row"><button class="btn solid mag" data-enter="1"><span class="in">Enter</span></button><button class="btn ghost mag" data-enter="0"><span class="in">Enter without sound</span></button></div></div></div>
+
+<!-- one stage, four layers: the closing world, the globe and dark gallery, the page being refined, the laptop -->
+<canvas id="world" aria-hidden="true"></canvas>
+<canvas id="dark" aria-label="Onyx projects. Point to light them up; click one to look closer."></canvas>
+<div id="globeRoot" class="globeLayer"></div>
+<canvas id="refine" aria-hidden="true"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- one fixed copy layer. Each block has a window on its stretch of the scroll; nothing here scrolls -->
+<main class="wcopy">
+  <section class="wb hero" data-on="stage" data-win="0 .075" aria-labelledby="heroH">
+    <h1 id="heroH">Your customers already looked you up.</h1>
+    <p>Here's what most of them found.</p>
+  </section>
+  <p class="pause" aria-live="polite"><span>Yikes.</span><span>Give us a second…</span><span>Not quite there.</span></p>
+
+  <section class="whatwedo" aria-hidden="true"><h2>This is what we do.</h2></section>
+  <p class="stepTag" aria-live="polite"><span></span></p>
+  <p class="wb globeHint2" data-on="dark" data-win="0 .1">Drag the globe · Scroll to step inside</p>
+
+  <section class="wb darkTitle" data-on="dark" data-win=".18 .36"><h2>Now find the work.</h2><p>It is dark in here. You have a torch.</p></section>
+  <p class="wb torchHint" data-on="dark" data-win=".38 1.02">Point the torch · Click a project to look closer</p>
+
+  <section class="focusCap" aria-live="polite" hidden>
+    <p class="meta"></p><h2></h2><p class="line"></p>
+    <p class="links"><a class="fcProject" href="#">See the project</a><a class="fcDemo" href="#">Open the live demo <span aria-hidden="true">↗</span></a></p>
+    <p class="fcHow">Scroll to walk through it · <button type="button" class="fcBack">Step back</button></p>
+  </section>
+  <p class="torchTag" aria-hidden="true">Click to look closer</p>
+
+  <section class="wb pullCopy" data-on="world" data-win=".04 .34" aria-labelledby="pullH">
+    <h2 id="pullH">Most small brands still look like this.</h2>
+    <p class="pullSay">Drag the handle to fix it.</p>
+    <a class="pullOpen" href="demo/ember.html" tabindex="-1">Open the new Ember &amp; Oat <span aria-hidden="true">↗</span></a>
+  </section>
+  <div class="pullHandle" role="slider" tabindex="0" aria-label="Fix the old café website" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span>Pull</span></div>
+
+  <canvas id="founderObj" aria-hidden="true"></canvas>
+  <section class="wb founderFull" data-on="world" data-win=".36 .72" aria-labelledby="fH">
+    <h2 id="fH">Small brands deserve to be seen</h2>
+    <div class="fcols writes">
+      <p>I think about the café down the road that makes the best coffee in the city, and still has three tables empty on a Saturday.</p>
+      <p>The barber who has been perfecting the same fade for eleven years. The two friends sewing hoodies in a spare room. The woman mixing skincare in her kitchen because nothing in the shops worked for her skin.</p>
+      <p>They do the hard part every single day. They make something good. And most people will never know they exist. That has always felt unfair to me.</p>
+      <p>A website changes that. It is open at midnight. It speaks for you when you are busy. It is the first place a stranger meets your brand, and it decides, in a few seconds, whether they ever walk in.</p>
+      <p>So I build websites that treat a ten-table café with the same care a global brand would get. You built something real. Let's make sure people see it.</p>
+    </div>
+    <div class="sign"><svg viewBox="0 0 520 130" aria-label="Prithvi Marda"><text x="8" y="96" class="sigText">Prithvi Marda</text></svg><p>Founder, Onyx® · <a href="founder.html">Read the full story</a></p></div>
+  </section>
+
+  <section class="wb finale" data-on="world" data-win=".93 2" aria-labelledby="talkH">
+    <h2 id="talkH">Let's talk.</h2>
+    <p>Tell me about your brand. I reply on WhatsApp within a day.</p>
+    <div class="row"><a class="btn solid mag waGo" href="#"><span class="in">Message on WhatsApp</span></a><a class="btn ghost mag" href="start.html"><span class="in">Start a project</span></a></div>
+    <nav class="flinks" aria-label="More"><a href="work.html">Work</a><a href="studio.html">Studio</a><a href="founder.html">Founder</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><span>© 2026 Onyx®</span></nav>
+  </section>
+</main>
+
+<nav class="route" aria-label="Page map"><ol>
+  <li><button data-go="stage">Intro</button></li><li><button data-go="refine">Craft</button></li><li><button data-go="dark">Work</button></li><li><button data-go="pull">Fix</button></li><li><button data-go="founder">Founder</button></li><li><button data-go="close">Talk</button></li>
+</ol><i class="routeBar"><b></b></i></nav>
+
+<div id="stage" class="track" aria-hidden="true"></div>
+<div id="refineT" class="track" aria-hidden="true"></div>
+<div id="darkT" class="track" aria-hidden="true"></div>
+<div id="worldT" class="track" aria-hidden="true"></div>
+<script type="module" src="js/home.js"></script>
+</body></html>

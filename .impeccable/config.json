@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [
+      "pub/demo/ember-before.html",
+      "intro/bad/index.html"
+    ],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-25T18:14:32.927Z",
+        "reason": "user confirmed: picked Inter Tight from a 3-font comparison as the closest match to K95's type"
+      }
+    ]
+  }
+}
