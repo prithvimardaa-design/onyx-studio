@@ -6,7 +6,7 @@ export const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 document.documentElement.classList.add('js');
 
-export const WHATSAPP_NUMBER = ''; // placeholder: your WhatsApp number with country code, e.g. 919800000000
+export const WHATSAPP_NUMBER = '919702052909';
 export const wa = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 export const EMAIL = 'hello@onyx.studio'; // placeholder
 export const INSTAGRAM = 'https://www.instagram.com/'; // placeholder
